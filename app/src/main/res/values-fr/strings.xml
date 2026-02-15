@@ -1,3 +1,24 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!--App-->
+    <string name="app_name">LR1_GologuzovEgor</string>
+
+    <!--ActivityMain-->
+    <string name="activity_main_button_dish_cuisine">Cuisine</string>
+    <string name="activity_main_button_dish_type">Type</string>
+    <string name="activity_main_text_no_items">Aucun élément</string>
+
+    <!--DishCard-->
+    <string name="dish_card_text_dish_cuisine">Cuisine du plat</string>
+    <string name="dish_card_text_dish_type">Type de plat</string>
+    <string name="dish_card_text_ingredients">Ingrédients</string>
+    <string name="dish_card_text_cooking_steps">Étapes de préparation</string>
+
+    <!--Dialogs-->
+    <string name="dialog_title_cuisine">Cuisine</string>
+    <string name="dialog_title_dish_type">Type de plat</string>
+    <string name="dialog_title_language">Langue</string>
+    <string name="dialog_variant_as_in_system">comme dans le système</string>
+    <string name="dialog_variant_any_option">toute option</string>
+
 </resources>
