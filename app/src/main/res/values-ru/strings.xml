@@ -1,18 +1,21 @@
 <resources>
 
     <!--App-->
-    <string name="app_name">ЛР1_ГологузовЕгор</string>
+    <string name="app_name">ЛР2_ГологузовЕгор</string>
 
     <!--ActivityMain-->
     <string name="activity_main_button_dish_cuisine">Кухня</string>
     <string name="activity_main_button_dish_type">Тип</string>
     <string name="activity_main_text_no_items">Нет элементов</string>
+    <string name="activity_main_media_player_title_placeholder">Ничего не воспроизводиться</string>
 
     <!--DishCard-->
     <string name="dish_card_text_dish_cuisine">Кухня блюда</string>
     <string name="dish_card_text_dish_type">Тип блюда</string>
     <string name="dish_card_text_ingredients">Ингредиенты</string>
     <string name="dish_card_text_cooking_steps">Шаги приготовления</string>
+    <string name="dish_card_button_play_video">Видео</string>
+    <string name="dish_card_button_play_audio">Аудио</string>
 
     <!--Dialogs-->
     <string name="dialog_title_cuisine">Кухня</string>
@@ -20,5 +23,8 @@
     <string name="dialog_title_language">Язык</string>
     <string name="dialog_variant_as_in_system">как в системе</string>
     <string name="dialog_variant_any_option">любой вариант</string>
+
+    <!--Toasts-->
+    <string name="toast_video_playback_error">Ошибка воспроизведения видео</string>
 
 </resources>

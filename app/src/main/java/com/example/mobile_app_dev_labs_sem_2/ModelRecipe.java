@@ -7,6 +7,7 @@ public class ModelRecipe {
     public String cuisine;
     public String[] ingredients;
     public String[] cookingSteps;
+    public Integer videoRes;
 
     public ModelRecipe(
             String languageCode,
@@ -14,7 +15,8 @@ public class ModelRecipe {
             String dishType,
             String cuisine,
             String[] ingredients,
-            String[] cookingSteps
+            String[] cookingSteps,
+            Integer videoRes
     ) {
         this.languageCode = languageCode;
         this.dishName = dishName;
@@ -22,5 +24,6 @@ public class ModelRecipe {
         this.cuisine = cuisine;
         this.ingredients = ingredients;
         this.cookingSteps = cookingSteps;
+        this.videoRes = videoRes;
     }
 }

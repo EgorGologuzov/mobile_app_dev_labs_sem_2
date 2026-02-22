@@ -24,7 +24,8 @@ public class DataSource {
                             "Варить 30 минут",
                             "Добавить специи и зелень",
                             "Подавать со сметаной"
-                    }
+                    },
+                    R.raw.borscht_ru
             ),
             new ModelRecipe(
                     "ru",
@@ -39,7 +40,8 @@ public class DataSource {
                             "Вылить смесь на сковороду",
                             "Жарить до готовности",
                             "Подавать горячим"
-                    }
+                    },
+                    null
             ),
             new ModelRecipe(
                     "ru",
@@ -54,7 +56,8 @@ public class DataSource {
                             "Соединить горячие спагетти с беконом",
                             "Добавить яичную смесь и быстро перемешать",
                             "Подавать с перцем и сыром"
-                    }
+                    },
+                    null
             ),
             new ModelRecipe(
                     "ru",
@@ -69,7 +72,8 @@ public class DataSource {
                             "Полить оливковым маслом",
                             "Посыпать орегано",
                             "Подавать без перемешивания"
-                    }
+                    },
+                    null
             ),
             new ModelRecipe(
                     "ru",
@@ -84,7 +88,8 @@ public class DataSource {
                             "Разогреть сковороду",
                             "Выпекать тонкие блинчики",
                             "Подавать со сметаной или вареньем"
-                    }
+                    },
+                    null
             ),
             new ModelRecipe(
                     "ru",
@@ -99,7 +104,8 @@ public class DataSource {
                             "Сбрызнуть лимонным соком",
                             "Посыпать луком и сыром",
                             "Запекать 25 минут при 180°C"
-                    }
+                    },
+                    null
             ),
             new ModelRecipe(
                     "en",
@@ -114,7 +120,8 @@ public class DataSource {
                             "Cook for 30 minutes",
                             "Add spices and herbs",
                             "Serve with sour cream"
-                    }
+                    },
+                    R.raw.borscht_en
             ),
             new ModelRecipe(
                     "en",
@@ -129,7 +136,8 @@ public class DataSource {
                             "Pour mixture into pan",
                             "Cook until done",
                             "Serve hot"
-                    }
+                    },
+                    null
             ),
             new ModelRecipe(
                     "en",
@@ -144,7 +152,8 @@ public class DataSource {
                             "Combine hot spaghetti with bacon",
                             "Add egg mixture and mix quickly",
                             "Serve with pepper and cheese"
-                    }
+                    },
+                    null
             ),
             new ModelRecipe(
                     "en",
@@ -159,7 +168,8 @@ public class DataSource {
                             "Drizzle with olive oil",
                             "Sprinkle with oregano",
                             "Serve without mixing"
-                    }
+                    },
+                    null
             ),
             new ModelRecipe(
                     "en",
@@ -174,7 +184,8 @@ public class DataSource {
                             "Heat the pan",
                             "Bake thin pancakes",
                             "Serve with sour cream or jam"
-                    }
+                    },
+                    null
             ),
             new ModelRecipe(
                     "en",
@@ -189,7 +200,8 @@ public class DataSource {
                             "Sprinkle with lemon juice",
                             "Top with onion and cheese",
                             "Bake for 25 minutes at 180°C"
-                    }
+                    },
+                    null
             ),
             new ModelRecipe(
                     "fr",
@@ -204,7 +216,8 @@ public class DataSource {
                             "Cuire 30 minutes",
                             "Ajouter les épices et herbes",
                             "Servir avec de la crème aigre"
-                    }
+                    },
+                    R.raw.borscht_fr
             ),
             new ModelRecipe(
                     "fr",
@@ -219,7 +232,8 @@ public class DataSource {
                             "Verser le mélange dans la poêle",
                             "Cuire jusqu'à ce qu'elle soit prête",
                             "Servir chaud"
-                    }
+                    },
+                    null
             ),
             new ModelRecipe(
                     "fr",
@@ -234,7 +248,8 @@ public class DataSource {
                             "Combiner les pâtes chaudes avec les lardons",
                             "Ajouter le mélange d'œufs et mélanger rapidement",
                             "Servir avec du poivre et du fromage"
-                    }
+                    },
+                    null
             ),
             new ModelRecipe(
                     "fr",
@@ -249,7 +264,8 @@ public class DataSource {
                             "Arroser d'huile d'olive",
                             "Saupoudrer d'origan",
                             "Servir sans mélanger"
-                    }
+                    },
+                    null
             ),
             new ModelRecipe(
                     "fr",
@@ -264,7 +280,8 @@ public class DataSource {
                             "Chauffer la poêle",
                             "Cuire les crêpes fines",
                             "Servir avec de la crème aigre ou de la confiture"
-                    }
+                    },
+                    null
             ),
             new ModelRecipe(
                     "fr",
@@ -279,7 +296,8 @@ public class DataSource {
                             "Arroser de jus de citron",
                             "Garnir d'oignon et de fromage",
                             "Cuire 25 minutes à 180°C"
-                    }
+                    },
+                    null
             )
     );
 

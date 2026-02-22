@@ -1,18 +1,21 @@
 <resources>
 
     <!--App-->
-    <string name="app_name">LR1_GologuzovEgor</string>
+    <string name="app_name">LR2_GologuzovEgor</string>
 
     <!--ActivityMain-->
     <string name="activity_main_button_dish_cuisine">Cuisine</string>
     <string name="activity_main_button_dish_type">Type</string>
     <string name="activity_main_text_no_items">Aucun élément</string>
+    <string name="activity_main_media_player_title_placeholder">Rien n\'est joué</string>
 
     <!--DishCard-->
     <string name="dish_card_text_dish_cuisine">Cuisine du plat</string>
     <string name="dish_card_text_dish_type">Type de plat</string>
     <string name="dish_card_text_ingredients">Ingrédients</string>
     <string name="dish_card_text_cooking_steps">Étapes de préparation</string>
+    <string name="dish_card_button_play_video">Vidéo</string>
+    <string name="dish_card_button_play_audio">Audio</string>
 
     <!--Dialogs-->
     <string name="dialog_title_cuisine">Cuisine</string>
@@ -20,5 +23,8 @@
     <string name="dialog_title_language">Langue</string>
     <string name="dialog_variant_as_in_system">comme dans le système</string>
     <string name="dialog_variant_any_option">toute option</string>
+
+    <!--Toasts-->
+    <string name="toast_video_playback_error">Erreur de lecture vidéo</string>
 
 </resources>

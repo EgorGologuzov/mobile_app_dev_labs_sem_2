@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -109,11 +110,34 @@
         android:layout_marginBottom="4dp"
         android:text="1. Step 1\n2. Step 2\n3. Step 3"/>
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="4dp">
+        <com.example.mobile_app_dev_labs_sem_2.ButtonBase
+            android:id="@+id/buttonPlayAudio"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:text="@string/dish_card_button_play_audio"
+            app:icon="@drawable/baseline_volume_up_24"/>
+        <com.example.mobile_app_dev_labs_sem_2.ButtonBase
+            android:id="@+id/buttonPlayVideo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:text="@string/dish_card_button_play_video"
+            app:icon="@drawable/baseline_play_arrow_24"/>
+    </LinearLayout>
+
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="@color/design_default_color_primary"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="4dp"
         android:layout_marginBottom="16dp"/>
 
 </LinearLayout>
