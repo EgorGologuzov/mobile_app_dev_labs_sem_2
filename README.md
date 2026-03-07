@@ -1,4 +1,4 @@
-# Лабораторная работа 2
+# Лабораторная работа 3
 
 Выполнил: Гологузов Егор, группа Т-423901-ИСТ
 
@@ -8,4 +8,4 @@
 
 ### Результаты работы
 
-- [Видео-демонстрация работы приложения](https://drive.google.com/file/d/1SCqfRiXV5GgymaInnbpM6QSieD8wvjUK/view?usp=drive_link)
+- [Видео-демонстрация работы приложения](https://drive.google.com/file/d/1ahZOg0Ymnn6V1ZHEU7Chj1Yna6aFuogX/view?usp=sharing)
