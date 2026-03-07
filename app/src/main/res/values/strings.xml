@@ -1,7 +1,7 @@
 <resources>
 
     <!--App-->
-    <string name="app_name">LR2_GologuzovEgor</string>
+    <string name="app_name">LR3_GologuzovEgor</string>
 
     <!--ActivityMain-->
     <string name="activity_main_button_dish_cuisine">Cuisine</string>
@@ -16,13 +16,20 @@
     <string name="dish_card_text_cooking_steps">Cooking steps</string>
     <string name="dish_card_button_play_video">Video</string>
     <string name="dish_card_button_play_audio">Audio</string>
+    <string name="dish_card_text_timers">Timers</string>
+
+    <!--TimerCard-->
+    <string name="timer_card_time_value">%02d:%02d:%02d</string>
 
     <!--Dialogs-->
     <string name="dialog_title_cuisine">Cuisine</string>
     <string name="dialog_title_dish_type">Dish type</string>
     <string name="dialog_title_language">Language</string>
+    <string name="dialog_title_set_time">Set time</string>
     <string name="dialog_variant_as_in_system">as in system</string>
     <string name="dialog_variant_any_option">any option</string>
+    <string name="dialog_button_ok">Ok</string>
+    <string name="dialog_button_cancel">Cancel</string>
 
     <!--Toasts-->
     <string name="toast_video_playback_error">Video playback error</string>

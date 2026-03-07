@@ -1,6 +1,7 @@
 package com.example.mobile_app_dev_labs_sem_2;
 
 import androidx.annotation.Nullable;
+import androidx.transition.Visibility;
 
 import java.util.Arrays;
 import java.util.List;
@@ -25,7 +26,11 @@ public class DataSource {
                             "Добавить специи и зелень",
                             "Подавать со сметаной"
                     },
-                    R.raw.borscht_ru
+                    R.raw.borscht_ru,
+                    new ModelTimer[] {
+                            new ModelTimer("Сварить мясной бульон", 3_600_000, R.raw.timer_1),
+                            new ModelTimer("Варить 30 минут", 1_800_000, R.raw.timer_2)
+                    }
             ),
             new ModelRecipe(
                     "ru",
@@ -41,6 +46,7 @@ public class DataSource {
                             "Жарить до готовности",
                             "Подавать горячим"
                     },
+                    null,
                     null
             ),
             new ModelRecipe(
@@ -57,7 +63,10 @@ public class DataSource {
                             "Добавить яичную смесь и быстро перемешать",
                             "Подавать с перцем и сыром"
                     },
-                    null
+                    null,
+                    new ModelTimer[] {
+                            new ModelTimer("Сварить спагетти до состояния аль денте", 600_000, R.raw.timer_3)
+                    }
             ),
             new ModelRecipe(
                     "ru",
@@ -73,6 +82,7 @@ public class DataSource {
                             "Посыпать орегано",
                             "Подавать без перемешивания"
                     },
+                    null,
                     null
             ),
             new ModelRecipe(
@@ -89,6 +99,7 @@ public class DataSource {
                             "Выпекать тонкие блинчики",
                             "Подавать со сметаной или вареньем"
                     },
+                    null,
                     null
             ),
             new ModelRecipe(
@@ -105,6 +116,7 @@ public class DataSource {
                             "Посыпать луком и сыром",
                             "Запекать 25 минут при 180°C"
                     },
+                    null,
                     null
             ),
             new ModelRecipe(
@@ -121,7 +133,11 @@ public class DataSource {
                             "Add spices and herbs",
                             "Serve with sour cream"
                     },
-                    R.raw.borscht_en
+                    R.raw.borscht_en,
+                    new ModelTimer[] {
+                            new ModelTimer("Cook meat broth", 3_600_000, R.raw.timer_1),
+                            new ModelTimer("Cook for 30 minutes", 1_800_000, R.raw.timer_2)
+                    }
             ),
             new ModelRecipe(
                     "en",
@@ -137,6 +153,7 @@ public class DataSource {
                             "Cook until done",
                             "Serve hot"
                     },
+                    null,
                     null
             ),
             new ModelRecipe(
@@ -153,7 +170,10 @@ public class DataSource {
                             "Add egg mixture and mix quickly",
                             "Serve with pepper and cheese"
                     },
-                    null
+                    null,
+                    new ModelTimer[] {
+                            new ModelTimer("Cook spaghetti al dente", 600_000, R.raw.timer_3)
+                    }
             ),
             new ModelRecipe(
                     "en",
@@ -169,6 +189,7 @@ public class DataSource {
                             "Sprinkle with oregano",
                             "Serve without mixing"
                     },
+                    null,
                     null
             ),
             new ModelRecipe(
@@ -185,6 +206,7 @@ public class DataSource {
                             "Bake thin pancakes",
                             "Serve with sour cream or jam"
                     },
+                    null,
                     null
             ),
             new ModelRecipe(
@@ -201,6 +223,7 @@ public class DataSource {
                             "Top with onion and cheese",
                             "Bake for 25 minutes at 180°C"
                     },
+                    null,
                     null
             ),
             new ModelRecipe(
@@ -217,7 +240,11 @@ public class DataSource {
                             "Ajouter les épices et herbes",
                             "Servir avec de la crème aigre"
                     },
-                    R.raw.borscht_fr
+                    R.raw.borscht_fr,
+                    new ModelTimer[] {
+                            new ModelTimer("Préparer le bouillon de viande", 3_600_000, R.raw.timer_1),
+                            new ModelTimer("Cuire 30 minutes", 1_800_000,R.raw.timer_2)
+                    }
             ),
             new ModelRecipe(
                     "fr",
@@ -233,6 +260,7 @@ public class DataSource {
                             "Cuire jusqu'à ce qu'elle soit prête",
                             "Servir chaud"
                     },
+                    null,
                     null
             ),
             new ModelRecipe(
@@ -249,7 +277,10 @@ public class DataSource {
                             "Ajouter le mélange d'œufs et mélanger rapidement",
                             "Servir avec du poivre et du fromage"
                     },
-                    null
+                    null,
+                    new ModelTimer[] {
+                            new ModelTimer("Cuire les spaghetti al dente", 600_000, R.raw.timer_3)
+                    }
             ),
             new ModelRecipe(
                     "fr",
@@ -265,6 +296,7 @@ public class DataSource {
                             "Saupoudrer d'origan",
                             "Servir sans mélanger"
                     },
+                    null,
                     null
             ),
             new ModelRecipe(
@@ -281,6 +313,7 @@ public class DataSource {
                             "Cuire les crêpes fines",
                             "Servir avec de la crème aigre ou de la confiture"
                     },
+                    null,
                     null
             ),
             new ModelRecipe(
@@ -297,6 +330,7 @@ public class DataSource {
                             "Garnir d'oignon et de fromage",
                             "Cuire 25 minutes à 180°C"
                     },
+                    null,
                     null
             )
     );

@@ -22,7 +22,10 @@ public class ManagerOfMedia {
     private static final int DEFAULT_LOADING_PRIORITY = 1;
     private static final int[] PRELOADS_SOUND_EFFECTS = new int[] {
             R.raw.sound_startup,
-            R.raw.sound_click
+            R.raw.sound_click,
+            R.raw.timer_1,
+            R.raw.timer_2,
+            R.raw.timer_3
     };
 
     private static MediaPlayer mediaPlayer;

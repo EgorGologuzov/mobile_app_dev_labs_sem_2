@@ -3,11 +3,14 @@ package com.example.mobile_app_dev_labs_sem_2;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
-import android.os.Handler;
+import android.os.CountDownTimer;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.NumberPicker;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -31,8 +34,6 @@ public class ActivityMain extends AppCompatActivity {
     private static String languageCode = null;
     private static String dishType = null;
     private static String cuisine = null;
-
-    private Runnable onResume;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -98,8 +99,124 @@ public class ActivityMain extends AppCompatActivity {
             TextView textDishType = dishCard.findViewById(R.id.textDishType);
             TextView textIngredients = dishCard.findViewById(R.id.textIngredients);
             TextView textCookingSteps = dishCard.findViewById(R.id.textCookingSteps);
+            LinearLayout textTimersHeader = dishCard.findViewById(R.id.textTimersHeader);
+            LinearLayout timersContainer = dishCard.findViewById(R.id.timersContainer);
             MaterialButton buttonPlayVideo = dishCard.findViewById(R.id.buttonPlayVideo);
             MaterialButton buttonPlayAudio = dishCard.findViewById(R.id.buttonPlayAudio);
+
+            Consumer<ModelTimer> addTimerCard = timer -> {
+                View timerCard = LayoutInflater
+                        .from(timersContainer.getContext())
+                        .inflate(R.layout.timer_card, null);
+
+                MaterialButton buttonTimerStartPause = timerCard.findViewById(R.id.buttonTimerStartPause);
+                MaterialButton buttonTimerReset = timerCard.findViewById(R.id.buttonTimerReset);
+                TextView textTimerHeader = timerCard.findViewById(R.id.textTimerHeader);
+                TextView textTimerValue = timerCard.findViewById(R.id.textTimerValue);
+
+                class TimerState {
+                    public CountDownTimer timer = null;
+                    public boolean isPaused = false;
+                    public long millis = -1;
+                }
+
+                TimerState timerState = new TimerState();
+
+                Consumer<Integer> setTimerValueColor = color -> {
+                    if (color != null) {
+                        textTimerValue.setTextColor(color);
+                        return;
+                    }
+
+                    TypedValue typedValue = new TypedValue();
+                    getTheme().resolveAttribute(android.R.attr.textColorPrimary, typedValue, true);
+                    int defaultColor = typedValue.data;
+                    textTimerValue.setTextColor(defaultColor);
+
+                };
+
+                Consumer<Long> setValue = millis -> {
+                    long hour = (millis / 3_600_000) % 24;
+                    long min = (millis / 60_000) % 60;
+                    long sec = (millis / 1000) % 60;
+                    textTimerValue.setText(getString(R.string.timer_card_time_value, hour, min, sec));
+                    if (millis < 60_000) setTimerValueColor.accept(Color.RED);
+                    else setTimerValueColor.accept(null);
+                };
+
+                Runnable startTimer = () -> {
+                    if (timerState.timer != null) {
+                        timerState.timer.cancel();
+                        timerState.timer = null;
+                    }
+
+                    if (timerState.millis <= 0) {
+                        timerState.millis = timer.millis;
+                    }
+
+                    timerState.isPaused = false;
+                    buttonTimerStartPause.setIconResource(R.drawable.baseline_pause_24);
+                    timerState.timer = new CountDownTimer(timerState.millis, 1000) {
+                        @Override
+                        public void onFinish() {
+                            timerState.timer = null;
+                            timerState.millis = 0;
+                            buttonTimerStartPause.setIconResource(R.drawable.baseline_play_arrow_24);
+                            setValue.accept(0L);
+                            managerOfMedia.playSoundEffect(timer.finishSound);
+                        }
+                        @Override
+                        public void onTick(long millisUntilFinished) {
+                            setValue.accept(millisUntilFinished);
+                            timerState.millis = millisUntilFinished;
+                        }
+                    }.start();
+                };
+
+                Runnable pauseTimer = () -> {
+                    if (timerState.timer != null) {
+                        timerState.timer.cancel();
+                        timerState.timer = null;
+                        timerState.isPaused = true;
+                        buttonTimerStartPause.setIconResource(R.drawable.baseline_play_arrow_24);
+                    }
+                };
+
+                Consumer<Long> resetTimer = millis -> {
+                    if (timerState.timer != null) {
+                        timerState.timer.cancel();
+                        timerState.timer = null;
+                    }
+
+                    timerState.isPaused = false;
+                    timerState.millis = millis;
+                    buttonTimerStartPause.setIconResource(R.drawable.baseline_play_arrow_24);
+                    setValue.accept(millis);
+                };
+
+                Runnable startPauseButtonClick = () -> {
+                    if (timerState.timer == null || timerState.isPaused) {
+                        startTimer.run();
+                    } else {
+                        pauseTimer.run();
+                    }
+                };
+
+                Runnable valueTextClick = () -> {
+                    showSetTimeDialog(millis -> {
+                        if (millis == null) return;
+                        resetTimer.accept(millis);
+                    });
+                };
+
+                textTimerHeader.setText(timer.header);
+                textTimerValue.setOnClickListener(v -> valueTextClick.run());
+                buttonTimerStartPause.setOnClickListener(v -> startPauseButtonClick.run());
+                buttonTimerReset.setOnClickListener(v -> resetTimer.accept(timer.millis));
+                setValue.accept(timer.millis);
+
+                timersContainer.addView(timerCard);
+            };
 
             String ingredients = String.join(", ", recipe.ingredients);
 
@@ -110,6 +227,7 @@ public class ActivityMain extends AppCompatActivity {
             }
 
             int playButtonsVisibility = recipe.videoRes == null ? View.GONE : View.VISIBLE;
+            int timersViewsVisibility = recipe.timers == null || recipe.timers.length == 0 ? View.GONE : View.VISIBLE;
 
             textDishName.setText(recipe.dishName);
             textDishCuisine.setText(recipe.cuisine);
@@ -121,6 +239,15 @@ public class ActivityMain extends AppCompatActivity {
             buttonPlayAudio.setOnClickListener(v -> playAudioForRecipe.accept(recipe));
             buttonPlayVideo.setVisibility(playButtonsVisibility);
             buttonPlayVideo.setOnClickListener(v -> playVideoForRecipe.accept(recipe));
+
+            textTimersHeader.setVisibility(timersViewsVisibility);
+            timersContainer.setVisibility(timersViewsVisibility);
+
+            if (recipe.timers != null) {
+                for (ModelTimer timer : recipe.timers) {
+                    addTimerCard.accept(timer);
+                }
+            }
 
             dishCardContainer.addView(dishCard);
         };
@@ -239,6 +366,36 @@ public class ActivityMain extends AppCompatActivity {
                     }
                 })
                 .create()
+                .show();
+    }
+
+    private void showSetTimeDialog(Consumer<Long> onSet) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        View view = getLayoutInflater().inflate(R.layout.timer_dialog, null);
+
+        NumberPicker npHours = view.findViewById(R.id.np_hours);
+        NumberPicker npMins = view.findViewById(R.id.np_minutes);
+        NumberPicker npSecs = view.findViewById(R.id.np_seconds);
+
+        npHours.setMaxValue(23);
+        npHours.setMinValue(0);
+        npMins.setMaxValue(59);
+        npMins.setMinValue(0);
+        npSecs.setMaxValue(59);
+        npSecs.setMinValue(0);
+
+        builder.setView(view)
+                .setTitle(R.string.dialog_title_set_time)
+                .setPositiveButton(R.string.dialog_button_ok, (dialog, which) -> {
+                    int hours = npHours.getValue();
+                    int minutes = npMins.getValue();
+                    int seconds = npSecs.getValue();
+                    long totalMillis = (hours * 3600L + minutes * 60L + seconds) * 1000;
+                    if (onSet != null) {
+                        onSet.accept(totalMillis);
+                    }
+                })
+                .setNegativeButton(R.string.dialog_button_cancel, null)
                 .show();
     }
 

@@ -1,7 +1,7 @@
 <resources>
 
     <!--App-->
-    <string name="app_name">ЛР2_ГологузовЕгор</string>
+    <string name="app_name">ЛР3_ГологузовЕгор</string>
 
     <!--ActivityMain-->
     <string name="activity_main_button_dish_cuisine">Кухня</string>
@@ -16,13 +16,20 @@
     <string name="dish_card_text_cooking_steps">Шаги приготовления</string>
     <string name="dish_card_button_play_video">Видео</string>
     <string name="dish_card_button_play_audio">Аудио</string>
+    <string name="dish_card_text_timers">Таймеры</string>
+
+    <!--TimerCard-->
+    <string name="timer_card_time_value">%02d:%02d:%02d</string>
 
     <!--Dialogs-->
     <string name="dialog_title_cuisine">Кухня</string>
     <string name="dialog_title_dish_type">Тип блюда</string>
     <string name="dialog_title_language">Язык</string>
+    <string name="dialog_title_set_time">Установите время</string>
     <string name="dialog_variant_as_in_system">как в системе</string>
     <string name="dialog_variant_any_option">любой вариант</string>
+    <string name="dialog_button_ok">Ок</string>
+    <string name="dialog_button_cancel">Отмена</string>
 
     <!--Toasts-->
     <string name="toast_video_playback_error">Ошибка воспроизведения видео</string>

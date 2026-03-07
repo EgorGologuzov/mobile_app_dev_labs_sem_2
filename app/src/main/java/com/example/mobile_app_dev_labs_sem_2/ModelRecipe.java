@@ -1,13 +1,14 @@
 package com.example.mobile_app_dev_labs_sem_2;
 
 public class ModelRecipe {
-    public String languageCode;
-    public String dishName;
-    public String dishType;
-    public String cuisine;
-    public String[] ingredients;
-    public String[] cookingSteps;
-    public Integer videoRes;
+    public final String languageCode;
+    public final String dishName;
+    public final String dishType;
+    public final String cuisine;
+    public final String[] ingredients;
+    public final String[] cookingSteps;
+    public final Integer videoRes;
+    public final ModelTimer[] timers;
 
     public ModelRecipe(
             String languageCode,
@@ -16,7 +17,8 @@ public class ModelRecipe {
             String cuisine,
             String[] ingredients,
             String[] cookingSteps,
-            Integer videoRes
+            Integer videoRes,
+            ModelTimer[] timers
     ) {
         this.languageCode = languageCode;
         this.dishName = dishName;
@@ -25,5 +27,6 @@ public class ModelRecipe {
         this.ingredients = ingredients;
         this.cookingSteps = cookingSteps;
         this.videoRes = videoRes;
+        this.timers = timers;
     }
 }
